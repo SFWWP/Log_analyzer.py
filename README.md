@@ -47,4 +47,4 @@ Plaintext
 Run the script:
 
 Bash
-python Log_analyzer.py
+python main.py
