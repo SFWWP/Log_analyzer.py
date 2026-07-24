@@ -1,32 +1,32 @@
 import os
 
 
-def analisar_log(caminho_arquivo):
-    erros = []
+def analyze_log(file_path):
+    errors = []
 
     try:
-        with open(caminho_arquivo, 'r', encoding='utf-8') as arquivo:
-            for linha in arquivo:
-                linha_lower = linha.lower()
-                # Agora pega maiúsculas e minúsculas sem erro (Ex: ERROR, Error, error)
-                if "error" in linha_lower or "failed" in linha_lower or "exception" in linha_lower:
-                    erros.append(linha.strip())
+        with open(file_path, 'r', encoding='utf-8') as file:
+            for line in file:
+                line_lower = line.lower()
+                # Case-insensitive search for critical keywords
+                if "error" in line_lower or "failed" in line_lower or "exception" in line_lower:
+                    errors.append(line.strip())
 
     except FileNotFoundError:
-        print(f"Erro: O arquivo '{caminho_arquivo}' não foi encontrado.")
+        print(f"Error: The file '{file_path}' was not found.")
         return
     except Exception as e:
-        print(f"Ocorreu um erro ao ler o arquivo: {e}")
+        print(f"An error occurred while reading the file: {e}")
         return
 
-    # Exibe o resultado
-    if erros:
-        print("Erros encontrados no log:")
-        for erro in erros:
-            print(erro)
+    # Display results
+    if errors:
+        print("Errors found in log:")
+        for error in errors:
+            print(error)
     else:
-        print("Nenhum erro encontrado no log.")
+        print("No errors found in log.")
 
 
 if __name__ == "__main__":
-    analisar_log('servidor.log')
+    analyze_log('servidor.log')
